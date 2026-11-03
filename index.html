@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yash Wadhwa — Video Editor</title>
+  <meta name="description" content="Yash Wadhwa — Video Editor & Videographer. Short-form, commercial, event coverage, color and sound." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--
+    EDIT THESE LINKS: replace the "#" in the three portfolio links below
+    (search for data-link="drive", "behance", "youtube") with real URLs.
+  -->
+
+  <!-- FILM LEADER INTRO -->
+  <div class="leader" id="leader" aria-hidden="true">
+    <div class="leader-ring">
+      <div class="leader-sweep"></div>
+      <span class="leader-num" id="leaderNum">3</span>
+    </div>
+    <button class="leader-skip" id="leaderSkip">Skip intro ⏭</button>
+  </div>
+
+  <!-- Film grain + letterbox overlays -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- TOP BAR (editor-style) -->
+  <header class="topbar">
+    <a href="#reel" class="project-file">
+      <span class="pf-icon">▣</span> yash_wadhwa<span class="pf-ext">.prproj</span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#reel" data-tab="reel"><span>01</span>Reel</a>
+      <a href="#about" data-tab="about"><span>02</span>About</a>
+      <a href="#effects" data-tab="effects"><span>03</span>Craft</a>
+      <a href="#timeline" data-tab="timeline"><span>04</span>Timeline</a>
+      <a href="#bin" data-tab="bin"><span>05</span>Work</a>
+      <a href="#export" data-tab="export"><span>06</span>Contact</a>
+    </nav>
+    <div class="topbar-right">
+      <span class="rec-dot"></span>
+      <span class="tc" id="topTc">00:00:00:00</span>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span></button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#reel">01 · Reel</a>
+    <a href="#about">02 · About</a>
+    <a href="#effects">03 · Craft</a>
+    <a href="#timeline">04 · Timeline</a>
+    <a href="#bin">05 · Work</a>
+    <a href="#export">06 · Contact</a>
+  </div>
+
+  <main>
+
+    <!-- ============ HERO / VIEWFINDER ============ -->
+    <section id="reel" class="hero">
+      <div class="viewfinder">
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+
+        <div class="vf-hud vf-top">
+          <span class="vf-rec"><i></i> REC</span>
+          <span class="vf-mid">4K · 24FPS · 180°</span>
+          <span class="vf-batt">▮▮▮▯ 76%</span>
+        </div>
+
+        <div class="hero-content">
+          <p class="eyebrow">Scene 01 — Take 1</p>
+          <h1 class="hero-name glitch" data-text="YASH WADHWA">YASH WADHWA</h1>
+          <p class="hero-role">Video Editor &amp; Videographer</p>
+          <p class="hero-cuts">
+            I cut <span class="swap" id="swap">stories</span><span class="caret">|</span>
+          </p>
+          <div class="hero-cta">
+            <a href="#" data-link="youtube" target="_blank" rel="noopener" class="btn btn-play">
+              <span class="play-tri"></span> Play Showreel
+            </a>
+            <a href="#export" class="btn btn-ghost">Book an edit →</a>
+          </div>
+        </div>
+
+        <div class="vf-hud vf-bottom">
+          <span>ISO 800</span>
+          <span class="vf-focus">[ + ]</span>
+          <span>f/2.8 · 1/50</span>
+        </div>
+        <div class="thirds" aria-hidden="true"></div>
+      </div>
+
+      <div class="scroll-hint">
+        <kbd>J</kbd><kbd>K</kbd><kbd>L</kbd> or scroll to scrub
+      </div>
+    </section>
+
+    <!-- ============ ABOUT / CLIP INSPECTOR ============ -->
+    <section id="about">
+      <div class="slate reveal">
+        <div class="slate-top"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="slate-body">
+          <span>SCENE <b>02</b></span><span>TAKE <b>01</b></span><span>ROLL <b>A</b></span>
+        </div>
+      </div>
+      <h2 class="section-title reveal">The Editor<br><em>behind the cut.</em></h2>
+
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p class="lead">
+            Creative, detail-obsessed video editor and videographer with <strong>5+ years</strong> of making
+            content for brands, businesses, creators and digital platforms.
+          </p>
+          <p>
+            I live in the timeline — short-form edits that hook in the first second, commercial
+            storytelling that sells without shouting, event coverage shot and cut against the clock.
+            Color correction, sound design and platform-ready delivery are part of every export,
+            not an afterthought. Fast-paced workflows and tight deadlines are where I do my best work.
+          </p>
+
+          <div class="stats">
+            <div class="stat"><span class="stat-num" data-count="5">0</span><span class="stat-plus">+</span><p>Years editing</p></div>
+            <div class="stat"><span class="stat-num" data-count="20">0</span><span class="stat-plus">+</span><p>Clients served</p></div>
+            <div class="stat"><span class="stat-num" data-count="45">0</span><span class="stat-plus">+</span><p>Videos for IIM K</p></div>
+            <div class="stat"><span class="stat-num" data-count="30">0</span><span class="stat-plus">+</span><p>Shorts for Real Madrid Fdn.</p></div>
+          </div>
+        </div>
+
+        <aside class="inspector reveal" aria-label="Clip info">
+          <div class="panel-head"><span>Clip Inspector</span><span class="dots"><i></i><i></i><i></i></span></div>
+          <dl>
+            <dt>Name</dt><dd>Yash_Wadhwa_FINAL_v7.mov</dd>
+            <dt>Role</dt><dd>Editor · Videographer</dd>
+            <dt>Base</dt><dd>Noida / Delhi NCR, IN</dd>
+            <dt>Education</dt><dd>BCA, IITM Janakpuri ('25)</dd>
+            <dt>Training</dt><dd>CE+ Composition &amp; Editing, MAAC</dd>
+            <dt>Formats</dt><dd>9:16 · 1:1 · 16:9</dd>
+            <dt>Off-set</dt><dd>⚽ IITM Football Team</dd>
+            <dt>Status</dt><dd><span class="pill-live">● Available for projects</span></dd>
+          </dl>
+          <div class="waveform" id="aboutWave" aria-hidden="true"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ CRAFT / EFFECTS PANEL ============ -->
+    <section id="effects">
+      <p class="eyebrow reveal">Scene 03 — Effect Controls</p>
+      <h2 class="section-title reveal">What I bring<br><em>to the timeline.</em></h2>
+
+      <div class="fx-layout">
+        <div class="fx-panel reveal">
+          <div class="panel-head"><span>Effect Controls</span><span class="mono dim">Yash_Wadhwa</span></div>
+          <ul class="fx-list" id="fxList">
+            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">Short-form Editing</span><span class="fx-bar"><i style="--v:96%"></i></span><span class="fx-val">96</span></li>
+            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">Commercial Storytelling</span><span class="fx-bar"><i style="--v:90%"></i></span><span class="fx-val">90</span></li>
+            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">Event Coverage</span><span class="fx-bar"><i style="--v:92%"></i></span><span class="fx-val">92</span></li>
+            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">Color Correction</span><span class="fx-bar"><i style="--v:88%"></i></span><span class="fx-val">88</span></li>
+            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">Sound Design</span><span class="fx-bar"><i style="--v:86%"></i></span><span class="fx-val">86</span></li>
+            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">Motion Graphics</span><span class="fx-bar"><i style="--v:80%"></i></span><span class="fx-val">80</span></li>
+            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">Videography / Shooting</span><span class="fx-bar"><i style="--v:89%"></i></span><span class="fx-val">89</span></li>
+            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">AI-assisted Workflows</span><span class="fx-bar"><i style="--v:85%"></i></span><span class="fx-val">85</span></li>
+          </ul>
+          <p class="fx-hint mono">Tip: toggle an <b>fx</b> to bypass it — see what the edit looks like without it.</p>
+        </div>
+
+        <div class="grade reveal">
+          <div class="panel-head"><span>Lumetri · Color Wheels</span><span class="mono dim">LOG → Rec.709</span></div>
+          <div class="grade-frame" id="gradeFrame">
+            <div class="grade-img"></div>
+            <div class="grade-split" id="gradeSplit"><span>LOG</span><span>GRADED</span></div>
+            <input type="range" min="0" max="100" value="50" id="gradeRange" aria-label="Before / after grade slider">
+          </div>
+          <div class="wheels">
+            <div class="wheel"><div class="wheel-dot" style="--x:-6px;--y:5px"></div><span>Shadows</span></div>
+            <div class="wheel"><div class="wheel-dot" style="--x:3px;--y:-2px"></div><span>Midtones</span></div>
+            <div class="wheel"><div class="wheel-dot" style="--x:7px;--y:-6px"></div><span>Highlights</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE / NLE TIMELINE ============ -->
+    <section id="timeline">
+      <p class="eyebrow reveal">Scene 04 — Sequence 01</p>
+      <h2 class="section-title reveal">The edit so far.<br><em>Click a clip.</em></h2>
+
+      <div class="nle reveal">
+        <!-- program monitor -->
+        <div class="monitor" id="monitor" aria-live="polite">
+          <div class="panel-head"><span>Program: <b id="monName">Graffex Media</b></span><span class="mono" id="monTc">00:00:00:00</span></div>
+          <div class="monitor-screen">
+            <p class="mon-dates mono" id="monDates"></p>
+            <h3 id="monTitle"></h3>
+            <ul id="monList"></ul>
+            <div class="mon-tags" id="monTags"></div>
+          </div>
+        </div>
+
+        <!-- timeline -->
+        <div class="seq">
+          <div class="seq-ruler" id="seqRuler"></div>
+          <div class="seq-tracks" id="seqTracks">
+            <div class="playhead" id="playhead"><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK / PROJECT BIN ============ -->
+    <section id="bin">
+      <p class="eyebrow reveal">Scene 05 — Project Bin</p>
+      <h2 class="section-title reveal">Selected footage.<br><em>Hover to scrub.</em></h2>
+
+      <div class="bin-filters reveal" role="tablist">
+        <button class="chip active" data-filter="all">All clips</button>
+        <button class="chip" data-filter="short">Short-form</button>
+        <button class="chip" data-filter="brand">Brand &amp; Corporate</button>
+        <button class="chip" data-filter="event">Events</button>
+      </div>
+
+      <div class="bin-grid">
+        <article class="clip reveal" data-cat="short" style="--c1:#6d28d9;--c2:#ef4444">
+          <div class="clip-thumb"><span class="clip-ratio">9:16</span><span class="clip-dur mono">30+ CLIPS</span><div class="scrub"></div></div>
+          <div class="clip-meta">
+            <h3>Real Madrid Foundation Football Program</h3>
+            <p>Short-form edits with Conscient Sports for social &amp; ad campaigns.</p>
+            <span class="clip-tag">Freelance · Short-form</span>
+          </div>
+        </article>
+
+        <article class="clip reveal" data-cat="brand" style="--c1:#0e7490;--c2:#facc15">
+          <div class="clip-thumb"><span class="clip-ratio">16:9</span><span class="clip-dur mono">45+ VIDEOS</span><div class="scrub"></div></div>
+          <div class="clip-meta">
+            <h3>IIM Kozhikode</h3>
+            <p>Interviews, testimonials and branded films — cut at 7H Studios.</p>
+            <span class="clip-tag">Corporate · Testimonials</span>
+          </div>
+        </article>
+
+        <article class="clip reveal" data-cat="event" style="--c1:#b91c1c;--c2:#f97316">
+          <div class="clip-thumb"><span class="clip-ratio">16:9</span><span class="clip-dur mono">LIVE</span><div class="scrub"></div></div>
+          <div class="clip-meta">
+            <h3>Auto Expo 2025 &amp; India Energy Week</h3>
+            <p>Shot and edited event coverage and interviews for Times Internet.</p>
+            <span class="clip-tag">Events · Shoot + Edit</span>
+          </div>
+        </article>
+
+        <article class="clip reveal" data-cat="event" style="--c1:#1d4ed8;--c2:#22d3ee">
+          <div class="clip-thumb"><span class="clip-ratio">16:9</span><span class="clip-dur mono">MULTICAM</span><div class="scrub"></div></div>
+          <div class="clip-meta">
+            <h3>Brand Roundtables &amp; Panels</h3>
+            <p>Intel, Google, Cisco, Bombay Shaving Co., Perfora and more.</p>
+            <span class="clip-tag">Events · Interviews</span>
+          </div>
+        </article>
+
+        <article class="clip reveal" data-cat="brand" style="--c1:#15803d;--c2:#a3e635">
+          <div class="clip-thumb"><span class="clip-ratio">16:9</span><span class="clip-dur mono">CAMPAIGN</span><div class="scrub"></div></div>
+          <div class="clip-meta">
+            <h3>EY · BCG · RSPL Group</h3>
+            <p>Campaign post-production with strict brand consistency.</p>
+            <span class="clip-tag">Corporate · Campaigns</span>
+          </div>
+        </article>
+
+        <article class="clip reveal" data-cat="brand" style="--c1:#78350f;--c2:#fbbf24">
+          <div class="clip-thumb"><span class="clip-ratio">4:5</span><span class="clip-dur mono">20+ CLIENTS</span><div class="scrub"></div></div>
+          <div class="clip-meta">
+            <h3>Luxury Watches · F&amp;B · Finance</h3>
+            <p>Promo and branded content for hotels, UGC creators and businesses at Graffex Media.</p>
+            <span class="clip-tag">Brand · Promo</span>
+          </div>
+        </article>
+
+        <article class="clip reveal" data-cat="short" style="--c1:#be185d;--c2:#818cf8">
+          <div class="clip-thumb"><span class="clip-ratio">9:16</span><span class="clip-dur mono">SHOOT + EDIT</span><div class="scrub"></div></div>
+          <div class="clip-meta">
+            <h3>Uprun</h3>
+            <p>Shot and edited promotional content for their social platforms.</p>
+            <span class="clip-tag">Freelance · Social</span>
+          </div>
+        </article>
+
+        <article class="clip reveal" data-cat="short" style="--c1:#334155;--c2:#f43f5e">
+          <div class="clip-thumb"><span class="clip-ratio">9:16</span><span class="clip-dur mono">UGC</span><div class="scrub"></div></div>
+          <div class="clip-meta">
+            <h3>UGC Creators &amp; Startups</h3>
+            <p>Hook-first short-form and promo edits across niches.</p>
+            <span class="clip-tag">Freelance · Short-form</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="bin-links reveal">
+        <span class="mono dim">Full footage →</span>
+        <a href="#" data-link="drive" target="_blank" rel="noopener">Drive</a>
+        <a href="#" data-link="behance" target="_blank" rel="noopener">Behance</a>
+        <a href="#" data-link="youtube" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </section>
+
+    <!-- ============ END CREDITS (brands) ============ -->
+    <section class="credits" aria-label="Brands worked with">
+      <p class="eyebrow">Featuring work for</p>
+      <div class="credits-window">
+        <div class="credits-roll">
+          <span>Real Madrid Foundation</span><span>IIM Kozhikode</span><span>Times Internet</span>
+          <span>Intel</span><span>Google</span><span>Cisco</span><span>EY</span><span>BCG</span>
+          <span>RSPL Group</span><span>Bombay Shaving Co.</span><span>Perfora</span>
+          <span>Conscient Sports</span><span>Uprun</span><span>Auto Expo 2025</span><span>India Energy Week</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT / EXPORT ============ -->
+    <section id="export">
+      <p class="eyebrow reveal">Scene 06 — Export</p>
+      <h2 class="section-title reveal">Ready to render<br><em>your next video?</em></h2>
+
+      <div class="export-dialog reveal">
+        <div class="panel-head"><span>Export Settings</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="export-body">
+          <div class="export-rows">
+            <label>Format</label><span>Your story, H.264 · 4K</span>
+            <label>Preset</label><span>Hook in 1s · Retain till the end</span>
+            <label>Output</label><span class="mono">yashw2003@gmail.com</span>
+            <label>Deadline</label><span>Tight? Good.</span>
+          </div>
+          <div class="render-bar"><i id="renderFill"></i></div>
+          <p class="render-status mono" id="renderStatus">Ready.</p>
+          <div class="export-actions">
+            <button class="btn btn-play" id="renderBtn"><span class="play-tri"></span> Render &amp; Email</button>
+            <button class="btn btn-ghost" id="copyBtn">Copy email</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="socials reveal">
+        <a href="mailto:yashw2003@gmail.com">Email</a>
+        <a href="#" data-link="drive" target="_blank" rel="noopener">Drive</a>
+        <a href="#" data-link="behance" target="_blank" rel="noopener">Behance</a>
+        <a href="#" data-link="youtube" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <h2 class="fin">That's a wrap.</h2>
+    <p class="mono dim">© <span id="year"></span> Yash Wadhwa · Edited, graded &amp; mixed with care.</p>
+  </footer>
+
+  <!-- fixed scrubber: scroll position as a timeline -->
+  <div class="scrubber" aria-hidden="true">
+    <div class="scrub-track">
+      <i class="scrub-mark" style="left:0%"></i><i class="scrub-mark" style="left:20%"></i>
+      <i class="scrub-mark" style="left:40%"></i><i class="scrub-mark" style="left:60%"></i>
+      <i class="scrub-mark" style="left:80%"></i>
+      <div class="scrub-fill" id="scrubFill"></div>
+      <div class="scrub-head" id="scrubHead"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
