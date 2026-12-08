@@ -97,7 +97,14 @@ addEventListener("keydown", (e) => {
 
 // ── Hero word swap ──
 (function swapWords() {
-  const words = ["stories", "reels that hook", "brand films", "event coverage", "on the beat", "for the algorithm"];
+  const words = [
+    "Hooks in the first second.",
+    "Stories that hold to the last frame.",
+    "Shot it. Cut it. Graded it.",
+    "Brand films that sell without shouting.",
+    "Events shot & cut against the clock.",
+    "Built for the scroll, made to stay.",
+  ];
   const el = $("#swap");
   if (reduceMotion) return;
   let i = 0;
@@ -156,10 +163,6 @@ document.querySelectorAll(".fx-toggle").forEach((btn) =>
   })
 );
 
-// ── Before / after grade slider ──
-const gradeRange = $("#gradeRange");
-const gradeSplit = $("#gradeSplit");
-gradeRange.addEventListener("input", () => (gradeSplit.style.width = gradeRange.value + "%"));
 
 // ── NLE timeline (experience) ──
 const START = { y: 2021, m: 0 };
@@ -167,6 +170,8 @@ const END = { y: 2026, m: 11 };
 const monthsIdx = (y, m) => (y - START.y) * 12 + m;
 const TOTAL = monthsIdx(END.y, END.m) + 1;
 
+// Each clip's `work` list fills the Media Browser under the timeline.
+// Replace url "#" with a YouTube / Drive / Behance link; add thumb: "assets/work/x.jpg" for a cover image.
 const CLIPS = [
   {
     track: "V2", id: "free", color: "#be185d",
@@ -179,6 +184,11 @@ const CLIPS = [
       "Edited hook-first short-form and promo content for UGC creators and startups across niches.",
     ],
     tags: ["Short-form", "Social ads", "Shoot + Edit"],
+    work: [
+      { title: "Real Madrid Foundation — Football Program shorts", ratio: "9:16", url: "#" },
+      { title: "Uprun — promo content", ratio: "9:16", url: "#" },
+      { title: "UGC creators & startups — hook-first edits", ratio: "9:16", url: "#" },
+    ],
   },
   {
     track: "V1", id: "hmm", color: "#7c3aed",
@@ -191,6 +201,10 @@ const CLIPS = [
       "Ran multiple projects at once with smooth workflow coordination and on-time delivery.",
     ],
     tags: ["Sound design", "Color", "Multi-channel"],
+    work: [
+      { title: "Multi-channel digital edits", ratio: "16:9", url: "#" },
+      { title: "Social cutdowns", ratio: "9:16", url: "#" },
+    ],
   },
   {
     track: "V1", id: "times", color: "#dc2626",
@@ -204,6 +218,12 @@ const CLIPS = [
       "Delivered polished content under tight timelines in fast-paced event environments.",
     ],
     tags: ["Events", "Interviews", "Run & gun"],
+    work: [
+      { title: "Auto Expo 2025 — event coverage", ratio: "16:9", url: "#" },
+      { title: "India Energy Week — coverage", ratio: "16:9", url: "#" },
+      { title: "Intel · Google · Cisco — roundtables", ratio: "16:9", url: "#" },
+      { title: "Bombay Shaving Co. · Perfora — interviews", ratio: "9:16", url: "#" },
+    ],
   },
   {
     track: "V1", id: "7h", color: "#0891b2",
@@ -216,6 +236,11 @@ const CLIPS = [
       "Used AI-assisted editing, motion graphics and fast-turnaround techniques for digital delivery.",
     ],
     tags: ["Corporate", "Motion graphics", "AI workflows"],
+    work: [
+      { title: "IIM Kozhikode — testimonials", ratio: "16:9", url: "#" },
+      { title: "IIM Kozhikode — branded films", ratio: "16:9", url: "#" },
+      { title: "EY · BCG · RSPL Group — campaigns", ratio: "16:9", url: "#" },
+    ],
   },
   {
     track: "V1", id: "graffex", color: "#d97706",
@@ -228,6 +253,11 @@ const CLIPS = [
       "Integrate AI-assisted workflows and optimized post-production to hit tight deadlines without losing quality.",
     ],
     tags: ["Brand", "Promo", "20+ clients"],
+    work: [
+      { title: "Luxury watches — promo", ratio: "9:16", url: "#" },
+      { title: "Hotels and F&B — branded content", ratio: "9:16", url: "#" },
+      { title: "Finance brands — corporate videos", ratio: "16:9", url: "#" },
+    ],
   },
   {
     track: "A1", id: "school", color: "#16a34a", audio: true,
@@ -236,6 +266,9 @@ const CLIPS = [
     role: "Vishwa Bharati Public School · Video Editor",
     points: ["Where it started — editing school events and videos while finishing schooling (2008 — 2022)."],
     tags: ["First cuts"],
+    work: [
+      { title: "School events and videos", ratio: "16:9", url: "#" },
+    ],
   },
   {
     track: "A1", id: "bca", color: "#16a34a", audio: true,
@@ -247,6 +280,9 @@ const CLIPS = [
       "Member of the IITM Football Team (2022 — 2025).",
     ],
     tags: ["Education", "Internware", "Football ⚽"],
+    work: [
+      { title: "Internware — event coverage", ratio: "16:9", url: "#" },
+    ],
   },
   {
     track: "A2", id: "maac", color: "#0d9488", audio: true,
@@ -255,6 +291,9 @@ const CLIPS = [
     role: "Maya Academy of Advanced Cinematics (MAAC), Noida",
     points: ["Composition and Editing (CE+) certification — the formal craft behind the cuts."],
     tags: ["Certification", "Editing", "Composition"],
+    work: [
+      { title: "CE+ composition & editing work", ratio: "16:9", url: "#" },
+    ],
   },
 ];
 
@@ -311,9 +350,35 @@ const CLIPS = [
     $("#monTitle").textContent = c.role;
     $("#monList").innerHTML = c.points.map((p) => `<li>${p}</li>`).join("");
     $("#monTags").innerHTML = c.tags.map((t) => `<span>${t}</span>`).join("");
+    renderWork(c);
+    // on narrow screens the timeline scrolls sideways: bring the selected clip into view
+    const seq = document.querySelector(".seq");
+    if (seq.scrollWidth > seq.clientWidth) {
+      const btn = buttons[id].btn;
+      const target = btn.offsetLeft + 64 - (seq.clientWidth - btn.offsetWidth) / 2;
+      seq.scrollTo({ left: Math.max(0, target), behavior: reduceMotion ? "auto" : "smooth" });
+    }
     screen.classList.remove("flash");
     void screen.offsetWidth;
     screen.classList.add("flash");
+  }
+  function renderWork(c) {
+    const items = c.work || [];
+    $("#workName").textContent = c.title;
+    $("#workCount").textContent = items.length + (items.length === 1 ? " clip" : " clips");
+    $("#workGrid").innerHTML = items.length
+      ? items.map((w) => {
+          const live = w.url && w.url !== "#";
+          const tag = live ? `a href="${w.url}" target="_blank" rel="noopener"` : "div";
+          const end = live ? "a" : "div";
+          const bg = w.thumb ? `background-image:url('${w.thumb}')` : "";
+          return `<${tag} class="work-item${live ? "" : " soon"}" style="--cc:${c.color}">
+            <span class="work-thumb" style="${bg}"><span class="work-play"></span><span class="work-ratio mono">${w.ratio}</span></span>
+            <span class="work-title">${w.title}</span>
+            <span class="work-meta mono">${live ? "Watch ↗" : "Link coming soon"}</span>
+          </${end}>`;
+        }).join("")
+      : `<p class="work-empty mono">No footage in this bin yet.</p>`;
   }
   select("graffex");
   addEventListener("resize", () => {
@@ -327,26 +392,46 @@ const CLIPS = [
   });
 })();
 
-// ── Bin: hover scrub + filters ──
-document.querySelectorAll(".clip-thumb").forEach((thumb) => {
-  const scrub = thumb.querySelector(".scrub");
-  thumb.addEventListener("mousemove", (e) => {
-    const r = thumb.getBoundingClientRect();
-    const p = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-    thumb.style.setProperty("--px", p * 100 + "%");
-    scrub.dataset.tc = toTC(p * 60 * FPS).slice(3);
-  });
-});
-document.querySelectorAll(".chip").forEach((chip) =>
-  chip.addEventListener("click", () => {
-    document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
-    chip.classList.add("active");
-    const f = chip.dataset.filter;
-    document.querySelectorAll(".clip").forEach((clip) =>
-      clip.classList.toggle("hide", f !== "all" && clip.dataset.cat !== f)
-    );
-  })
-);
+// ── Reels wall: autoplay muted when visible, tap for sound ──
+(function reels() {
+  const track = $("#reels");
+  if (!track) return;
+  const phones = [...track.querySelectorAll(".phone")];
+
+  const load = (phone) => {
+    const v = phone.querySelector("video");
+    if (v.src || phone.classList.contains("no-video")) return v;
+    v.addEventListener("error", () => phone.classList.add("no-video"), { once: true });
+    v.addEventListener("loadeddata", () => phone.classList.add("has-video"), { once: true });
+    v.src = phone.dataset.video;
+    return v;
+  };
+
+  const vis = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      const v = load(target);
+      if (isIntersecting && !reduceMotion) v.play().catch(() => {});
+      else v.pause();
+    });
+  }, { threshold: 0.6 });
+  phones.forEach((p) => vis.observe(p));
+
+  phones.forEach((phone) =>
+    phone.addEventListener("click", () => {
+      const v = load(phone);
+      if (phone.classList.contains("no-video")) return;
+      const turnOn = v.muted;
+      phones.forEach((p) => { p.querySelector("video").muted = true; p.classList.remove("unmuted"); });
+      v.muted = !turnOn;
+      phone.classList.toggle("unmuted", turnOn);
+      if (turnOn) v.play().catch(() => {});
+    })
+  );
+
+  const step = () => track.querySelector(".reel").offsetWidth + 16;
+  document.querySelector(".reels-nav.prev").addEventListener("click", () => track.scrollBy({ left: -step() * 2, behavior: "smooth" }));
+  document.querySelector(".reels-nav.next").addEventListener("click", () => track.scrollBy({ left: step() * 2, behavior: "smooth" }));
+})();
 
 // ── Export / contact ──
 const toast = $("#toast");

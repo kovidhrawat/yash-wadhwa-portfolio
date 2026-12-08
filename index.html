@@ -73,17 +73,59 @@
         </div>
 
         <div class="hero-content">
-          <p class="eyebrow">Scene 01 — Take 1</p>
-          <h1 class="hero-name glitch" data-text="YASH WADHWA">YASH WADHWA</h1>
-          <p class="hero-role">Video Editor &amp; Videographer</p>
-          <p class="hero-cuts">
-            I cut <span class="swap" id="swap">stories</span><span class="caret">|</span>
-          </p>
-          <div class="hero-cta">
-            <a href="#" data-link="youtube" target="_blank" rel="noopener" class="btn btn-play">
-              <span class="play-tri"></span> Play Showreel
-            </a>
-            <a href="#export" class="btn btn-ghost">Book an edit →</a>
+          <div class="hero-media">
+            <!-- Mac-style Preview window: photo -->
+            <figure class="preview-win">
+              <div class="panel-head">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="mono">yash_wadhwa.jpg</span>
+                <span class="mono dim">Preview</span>
+              </div>
+              <div class="preview-photo">
+                <!-- PHOTO: drop the image at assets/yash.jpg -->
+                <img src="assets/yash.jpg" alt="Yash Wadhwa" onerror="this.remove()">
+                <span class="preview-fallback" aria-hidden="true">YW</span>
+              </div>
+            </figure>
+
+            <!-- Mac Notes-style window: About Me -->
+            <article class="notes-win" aria-label="About me">
+              <div class="notes-bar">
+                <span class="dots"><i></i><i></i><i></i></span>
+                <span class="notes-app">Notes</span>
+              </div>
+              <div class="notes-body">
+                <p class="notes-date">Pinned · Editor's notes</p>
+                <h2 class="notes-title">About Me</h2>
+                <p class="notes-lead">
+                  Creative, detail-obsessed video editor and videographer with <mark>5+ years</mark> of making
+                  content for brands, businesses, creators and digital platforms.
+                </p>
+                <p>
+                  I live in the timeline — short-form edits that hook in the first second, commercial
+                  storytelling that sells without shouting, event coverage shot and cut against the clock.
+                  Color correction, sound design and platform-ready delivery are part of every export,
+                  not an afterthought. Fast-paced workflows and tight deadlines are where I do my best work.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <div class="hero-text">
+            <p class="eyebrow">Scene 01 — Take 1</p>
+            <h1 class="hero-name glitch" data-text="YASH WADHWA">YASH WADHWA</h1>
+            <p class="hero-role">Video Editor / Videographer</p>
+            <p class="hero-cuts">
+              <span class="swap" id="swap">Hooks in the first second.</span><span class="caret">|</span>
+            </p>
+            <div class="hero-cta">
+              <!-- RESUME: drop the PDF at assets/Yash_Wadhwa_Resume.pdf -->
+              <a href="assets/Yash_Wadhwa_Resume.pdf" class="btn btn-play" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="17" height="17" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download Resume
+              </a>
+              <a href="#export" class="btn btn-ghost">Book an edit →</a>
+            </div>
           </div>
         </div>
 
@@ -112,23 +154,22 @@
 
       <div class="about-grid">
         <div class="about-copy reveal">
-          <p class="lead">
-            Creative, detail-obsessed video editor and videographer with <strong>5+ years</strong> of making
-            content for brands, businesses, creators and digital platforms.
-          </p>
-          <p>
-            I live in the timeline — short-form edits that hook in the first second, commercial
-            storytelling that sells without shouting, event coverage shot and cut against the clock.
-            Color correction, sound design and platform-ready delivery are part of every export,
-            not an afterthought. Fast-paced workflows and tight deadlines are where I do my best work.
-          </p>
-
-          <div class="stats">
-            <div class="stat"><span class="stat-num" data-count="5">0</span><span class="stat-plus">+</span><p>Years editing</p></div>
-            <div class="stat"><span class="stat-num" data-count="20">0</span><span class="stat-plus">+</span><p>Clients served</p></div>
-            <div class="stat"><span class="stat-num" data-count="45">0</span><span class="stat-plus">+</span><p>Videos for IIM K</p></div>
-            <div class="stat"><span class="stat-num" data-count="30">0</span><span class="stat-plus">+</span><p>Shorts for Real Madrid Fdn.</p></div>
-          </div>
+          <p class="eyebrow">Brands &amp; clients I've worked with</p>
+          <!-- LOGOS: replace each <span> with <img src="assets/logos/name.svg" alt="Name"> -->
+          <ul class="brands">
+            <li class="brand"><span>Real Madrid Foundation</span></li>
+            <li class="brand"><span>IIM Kozhikode</span></li>
+            <li class="brand"><span>Times Internet</span></li>
+            <li class="brand"><span>Intel</span></li>
+            <li class="brand"><span>Google</span></li>
+            <li class="brand"><span>Cisco</span></li>
+            <li class="brand"><span>EY</span></li>
+            <li class="brand"><span>BCG</span></li>
+            <li class="brand"><span>RSPL Group</span></li>
+            <li class="brand"><span>Bombay Shaving Co.</span></li>
+            <li class="brand"><span>Perfora</span></li>
+            <li class="brand"><span>Uprun</span></li>
+          </ul>
         </div>
 
         <aside class="inspector reveal" aria-label="Clip info">
@@ -138,9 +179,7 @@
             <dt>Role</dt><dd>Editor · Videographer</dd>
             <dt>Base</dt><dd>Noida / Delhi NCR, IN</dd>
             <dt>Education</dt><dd>BCA, IITM Janakpuri ('25)</dd>
-            <dt>Training</dt><dd>CE+ Composition &amp; Editing, MAAC</dd>
-            <dt>Formats</dt><dd>9:16 · 1:1 · 16:9</dd>
-            <dt>Off-set</dt><dd>⚽ IITM Football Team</dd>
+            <dt>Certifications</dt><dd>CE+ Composition &amp; Editing, MAAC</dd>
             <dt>Status</dt><dd><span class="pill-live">● Available for projects</span></dd>
           </dl>
           <div class="waveform" id="aboutWave" aria-hidden="true"></div>
@@ -157,30 +196,12 @@
         <div class="fx-panel reveal">
           <div class="panel-head"><span>Effect Controls</span><span class="mono dim">Yash_Wadhwa</span></div>
           <ul class="fx-list" id="fxList">
-            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">Short-form Editing</span><span class="fx-bar"><i style="--v:96%"></i></span><span class="fx-val">96</span></li>
-            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">Commercial Storytelling</span><span class="fx-bar"><i style="--v:90%"></i></span><span class="fx-val">90</span></li>
-            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">Event Coverage</span><span class="fx-bar"><i style="--v:92%"></i></span><span class="fx-val">92</span></li>
-            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">Color Correction</span><span class="fx-bar"><i style="--v:88%"></i></span><span class="fx-val">88</span></li>
-            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">Sound Design</span><span class="fx-bar"><i style="--v:86%"></i></span><span class="fx-val">86</span></li>
-            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">Motion Graphics</span><span class="fx-bar"><i style="--v:80%"></i></span><span class="fx-val">80</span></li>
-            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">Videography / Shooting</span><span class="fx-bar"><i style="--v:89%"></i></span><span class="fx-val">89</span></li>
-            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">AI-assisted Workflows</span><span class="fx-bar"><i style="--v:85%"></i></span><span class="fx-val">85</span></li>
+            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">Short-form Editing</span><span class="fx-bar"><i style="--v:95%"></i></span><span class="fx-val">95</span></li>
+            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">Generative AI Visuals</span><span class="fx-bar"><i style="--v:92%"></i></span><span class="fx-val">92</span></li>
+            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">Color Correction</span><span class="fx-bar"><i style="--v:85%"></i></span><span class="fx-val">85</span></li>
+            <li><button class="fx-toggle on" aria-pressed="true">fx</button><span class="fx-name">Sound Design</span><span class="fx-bar"><i style="--v:90%"></i></span><span class="fx-val">90</span></li>
           </ul>
           <p class="fx-hint mono">Tip: toggle an <b>fx</b> to bypass it — see what the edit looks like without it.</p>
-        </div>
-
-        <div class="grade reveal">
-          <div class="panel-head"><span>Lumetri · Color Wheels</span><span class="mono dim">LOG → Rec.709</span></div>
-          <div class="grade-frame" id="gradeFrame">
-            <div class="grade-img"></div>
-            <div class="grade-split" id="gradeSplit"><span>LOG</span><span>GRADED</span></div>
-            <input type="range" min="0" max="100" value="50" id="gradeRange" aria-label="Before / after grade slider">
-          </div>
-          <div class="wheels">
-            <div class="wheel"><div class="wheel-dot" style="--x:-6px;--y:5px"></div><span>Shadows</span></div>
-            <div class="wheel"><div class="wheel-dot" style="--x:3px;--y:-2px"></div><span>Midtones</span></div>
-            <div class="wheel"><div class="wheel-dot" style="--x:7px;--y:-6px"></div><span>Highlights</span></div>
-          </div>
         </div>
       </div>
     </section>
@@ -191,6 +212,14 @@
       <h2 class="section-title reveal">The edit so far.<br><em>Click a clip.</em></h2>
 
       <div class="nle reveal">
+        <!-- timeline -->
+        <div class="range-marker" aria-hidden="true"><span>Tap a clip to view my work</span></div>
+        <div class="seq">
+          <div class="seq-ruler" id="seqRuler"></div>
+          <div class="seq-tracks" id="seqTracks">
+            <div class="playhead" id="playhead"><span></span></div>
+          </div>
+        </div>
         <!-- program monitor -->
         <div class="monitor" id="monitor" aria-live="polite">
           <div class="panel-head"><span>Program: <b id="monName">Graffex Media</b></span><span class="mono" id="monTc">00:00:00:00</span></div>
@@ -202,101 +231,123 @@
           </div>
         </div>
 
-        <!-- timeline -->
-        <div class="seq">
-          <div class="seq-ruler" id="seqRuler"></div>
-          <div class="seq-tracks" id="seqTracks">
-            <div class="playhead" id="playhead"><span></span></div>
-          </div>
+        <!-- work from the selected job -->
+        <div class="workbox" aria-live="polite">
+          <div class="panel-head"><span>Media Browser: <b id="workName">Graffex Media</b></span><span class="mono" id="workCount"></span></div>
+          <div class="work-grid" id="workGrid"></div>
         </div>
       </div>
     </section>
 
     <!-- ============ WORK / PROJECT BIN ============ -->
     <section id="bin">
-      <p class="eyebrow reveal">Scene 05 — Project Bin</p>
-      <h2 class="section-title reveal">Selected footage.<br><em>Hover to scrub.</em></h2>
+      <p class="eyebrow reveal">Scene 05 — Now Playing</p>
+      <h2 class="section-title reveal">Now playing.<br><em>Swipe through.</em></h2>
 
-      <div class="bin-filters reveal" role="tablist">
-        <button class="chip active" data-filter="all">All clips</button>
-        <button class="chip" data-filter="short">Short-form</button>
-        <button class="chip" data-filter="brand">Brand &amp; Corporate</button>
-        <button class="chip" data-filter="event">Events</button>
+      <!-- REELS: drop each video at the data-video path (vertical MP4, under 15s, under 5MB). -->
+      <div class="reels-wrap reveal">
+        <button class="reels-nav prev" aria-label="Previous reels">←</button>
+        <div class="reels" id="reels">
+          <article class="reel" style="--c1:#6d28d9;--c2:#ef4444">
+            <button class="phone" data-video="assets/reels/real-madrid.mp4" aria-label="Play Real Madrid Foundation reel with sound">
+              <span class="phone-notch"></span>
+              <span class="reel-screen">
+                <video muted loop playsinline preload="none"></video>
+                <span class="reel-soon mono">Reel coming soon</span>
+                <span class="reel-top"><b>Reels</b><span class="reel-mute" aria-hidden="true"></span></span>
+                <span class="reel-side" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-12.3 7.4L3 21l2-5.4A8.5 8.5 0 1121 11.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+                <span class="reel-info"><b>Real Madrid Foundation</b><small>Football Program — short-form for social & ads</small></span>
+              </span>
+            </button>
+          </article>
+          <article class="reel" style="--c1:#be185d;--c2:#818cf8">
+            <button class="phone" data-video="assets/reels/uprun.mp4" aria-label="Play Uprun reel with sound">
+              <span class="phone-notch"></span>
+              <span class="reel-screen">
+                <video muted loop playsinline preload="none"></video>
+                <span class="reel-soon mono">Reel coming soon</span>
+                <span class="reel-top"><b>Reels</b><span class="reel-mute" aria-hidden="true"></span></span>
+                <span class="reel-side" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-12.3 7.4L3 21l2-5.4A8.5 8.5 0 1121 11.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+                <span class="reel-info"><b>Uprun</b><small>Shot & edited promo for socials</small></span>
+              </span>
+            </button>
+          </article>
+          <article class="reel" style="--c1:#78350f;--c2:#fbbf24">
+            <button class="phone" data-video="assets/reels/luxury-watch.mp4" aria-label="Play Luxury Watches reel with sound">
+              <span class="phone-notch"></span>
+              <span class="reel-screen">
+                <video muted loop playsinline preload="none"></video>
+                <span class="reel-soon mono">Reel coming soon</span>
+                <span class="reel-top"><b>Reels</b><span class="reel-mute" aria-hidden="true"></span></span>
+                <span class="reel-side" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-12.3 7.4L3 21l2-5.4A8.5 8.5 0 1121 11.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+                <span class="reel-info"><b>Luxury Watches</b><small>Brand promo · Graffex Media</small></span>
+              </span>
+            </button>
+          </article>
+          <article class="reel" style="--c1:#9a3412;--c2:#fb7185">
+            <button class="phone" data-video="assets/reels/hotel.mp4" aria-label="Play Hotels & F&amp;B reel with sound">
+              <span class="phone-notch"></span>
+              <span class="reel-screen">
+                <video muted loop playsinline preload="none"></video>
+                <span class="reel-soon mono">Reel coming soon</span>
+                <span class="reel-top"><b>Reels</b><span class="reel-mute" aria-hidden="true"></span></span>
+                <span class="reel-side" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-12.3 7.4L3 21l2-5.4A8.5 8.5 0 1121 11.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+                <span class="reel-info"><b>Hotels & F&amp;B</b><small>Branded content · Graffex Media</small></span>
+              </span>
+            </button>
+          </article>
+          <article class="reel" style="--c1:#0e7490;--c2:#facc15">
+            <button class="phone" data-video="assets/reels/iim-k.mp4" aria-label="Play IIM Kozhikode reel with sound">
+              <span class="phone-notch"></span>
+              <span class="reel-screen">
+                <video muted loop playsinline preload="none"></video>
+                <span class="reel-soon mono">Reel coming soon</span>
+                <span class="reel-top"><b>Reels</b><span class="reel-mute" aria-hidden="true"></span></span>
+                <span class="reel-side" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-12.3 7.4L3 21l2-5.4A8.5 8.5 0 1121 11.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+                <span class="reel-info"><b>IIM Kozhikode</b><small>Testimonials & branded films</small></span>
+              </span>
+            </button>
+          </article>
+          <article class="reel" style="--c1:#b91c1c;--c2:#f97316">
+            <button class="phone" data-video="assets/reels/auto-expo.mp4" aria-label="Play Auto Expo 2025 reel with sound">
+              <span class="phone-notch"></span>
+              <span class="reel-screen">
+                <video muted loop playsinline preload="none"></video>
+                <span class="reel-soon mono">Reel coming soon</span>
+                <span class="reel-top"><b>Reels</b><span class="reel-mute" aria-hidden="true"></span></span>
+                <span class="reel-side" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-12.3 7.4L3 21l2-5.4A8.5 8.5 0 1121 11.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+                <span class="reel-info"><b>Auto Expo 2025</b><small>Event coverage · Times Internet</small></span>
+              </span>
+            </button>
+          </article>
+          <article class="reel" style="--c1:#1d4ed8;--c2:#22d3ee">
+            <button class="phone" data-video="assets/reels/brand-interview.mp4" aria-label="Play Bombay Shaving Co. · Perfora reel with sound">
+              <span class="phone-notch"></span>
+              <span class="reel-screen">
+                <video muted loop playsinline preload="none"></video>
+                <span class="reel-soon mono">Reel coming soon</span>
+                <span class="reel-top"><b>Reels</b><span class="reel-mute" aria-hidden="true"></span></span>
+                <span class="reel-side" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-12.3 7.4L3 21l2-5.4A8.5 8.5 0 1121 11.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+                <span class="reel-info"><b>Bombay Shaving Co. · Perfora</b><small>Brand interviews</small></span>
+              </span>
+            </button>
+          </article>
+          <article class="reel" style="--c1:#334155;--c2:#f43f5e">
+            <button class="phone" data-video="assets/reels/ugc.mp4" aria-label="Play UGC Creators reel with sound">
+              <span class="phone-notch"></span>
+              <span class="reel-screen">
+                <video muted loop playsinline preload="none"></video>
+                <span class="reel-soon mono">Reel coming soon</span>
+                <span class="reel-top"><b>Reels</b><span class="reel-mute" aria-hidden="true"></span></span>
+                <span class="reel-side" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 000-7.8z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 01-12.3 7.4L3 21l2-5.4A8.5 8.5 0 1121 11.5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></span>
+                <span class="reel-info"><b>UGC Creators</b><small>Hook-first short-form edits</small></span>
+              </span>
+            </button>
+          </article>
+        </div>
+        <button class="reels-nav next" aria-label="Next reels">→</button>
       </div>
-
-      <div class="bin-grid">
-        <article class="clip reveal" data-cat="short" style="--c1:#6d28d9;--c2:#ef4444">
-          <div class="clip-thumb"><span class="clip-ratio">9:16</span><span class="clip-dur mono">30+ CLIPS</span><div class="scrub"></div></div>
-          <div class="clip-meta">
-            <h3>Real Madrid Foundation Football Program</h3>
-            <p>Short-form edits with Conscient Sports for social &amp; ad campaigns.</p>
-            <span class="clip-tag">Freelance · Short-form</span>
-          </div>
-        </article>
-
-        <article class="clip reveal" data-cat="brand" style="--c1:#0e7490;--c2:#facc15">
-          <div class="clip-thumb"><span class="clip-ratio">16:9</span><span class="clip-dur mono">45+ VIDEOS</span><div class="scrub"></div></div>
-          <div class="clip-meta">
-            <h3>IIM Kozhikode</h3>
-            <p>Interviews, testimonials and branded films — cut at 7H Studios.</p>
-            <span class="clip-tag">Corporate · Testimonials</span>
-          </div>
-        </article>
-
-        <article class="clip reveal" data-cat="event" style="--c1:#b91c1c;--c2:#f97316">
-          <div class="clip-thumb"><span class="clip-ratio">16:9</span><span class="clip-dur mono">LIVE</span><div class="scrub"></div></div>
-          <div class="clip-meta">
-            <h3>Auto Expo 2025 &amp; India Energy Week</h3>
-            <p>Shot and edited event coverage and interviews for Times Internet.</p>
-            <span class="clip-tag">Events · Shoot + Edit</span>
-          </div>
-        </article>
-
-        <article class="clip reveal" data-cat="event" style="--c1:#1d4ed8;--c2:#22d3ee">
-          <div class="clip-thumb"><span class="clip-ratio">16:9</span><span class="clip-dur mono">MULTICAM</span><div class="scrub"></div></div>
-          <div class="clip-meta">
-            <h3>Brand Roundtables &amp; Panels</h3>
-            <p>Intel, Google, Cisco, Bombay Shaving Co., Perfora and more.</p>
-            <span class="clip-tag">Events · Interviews</span>
-          </div>
-        </article>
-
-        <article class="clip reveal" data-cat="brand" style="--c1:#15803d;--c2:#a3e635">
-          <div class="clip-thumb"><span class="clip-ratio">16:9</span><span class="clip-dur mono">CAMPAIGN</span><div class="scrub"></div></div>
-          <div class="clip-meta">
-            <h3>EY · BCG · RSPL Group</h3>
-            <p>Campaign post-production with strict brand consistency.</p>
-            <span class="clip-tag">Corporate · Campaigns</span>
-          </div>
-        </article>
-
-        <article class="clip reveal" data-cat="brand" style="--c1:#78350f;--c2:#fbbf24">
-          <div class="clip-thumb"><span class="clip-ratio">4:5</span><span class="clip-dur mono">20+ CLIENTS</span><div class="scrub"></div></div>
-          <div class="clip-meta">
-            <h3>Luxury Watches · F&amp;B · Finance</h3>
-            <p>Promo and branded content for hotels, UGC creators and businesses at Graffex Media.</p>
-            <span class="clip-tag">Brand · Promo</span>
-          </div>
-        </article>
-
-        <article class="clip reveal" data-cat="short" style="--c1:#be185d;--c2:#818cf8">
-          <div class="clip-thumb"><span class="clip-ratio">9:16</span><span class="clip-dur mono">SHOOT + EDIT</span><div class="scrub"></div></div>
-          <div class="clip-meta">
-            <h3>Uprun</h3>
-            <p>Shot and edited promotional content for their social platforms.</p>
-            <span class="clip-tag">Freelance · Social</span>
-          </div>
-        </article>
-
-        <article class="clip reveal" data-cat="short" style="--c1:#334155;--c2:#f43f5e">
-          <div class="clip-thumb"><span class="clip-ratio">9:16</span><span class="clip-dur mono">UGC</span><div class="scrub"></div></div>
-          <div class="clip-meta">
-            <h3>UGC Creators &amp; Startups</h3>
-            <p>Hook-first short-form and promo edits across niches.</p>
-            <span class="clip-tag">Freelance · Short-form</span>
-          </div>
-        </article>
-      </div>
+      <p class="reels-hint mono dim">Tap a reel for sound</p>
 
       <div class="bin-links reveal">
         <span class="mono dim">Full footage →</span>
