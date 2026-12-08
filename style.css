@@ -578,8 +578,30 @@ kbd {
 /* ── EXPORT ── */
 .export-dialog { max-width: 720px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
 .export-body { padding: 1.6rem; }
-.export-rows { display: grid; grid-template-columns: 110px 1fr; gap: .8rem 1rem; font-size: .92rem; margin-bottom: 1.6rem; }
-.export-rows label { font-family: var(--mono); font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding-top: .15rem; }
+.export-file {
+  display: flex; align-items: center; gap: .8rem; flex-wrap: wrap;
+  padding: .7rem .9rem; margin-bottom: 1.4rem; border: 1px dashed var(--line); border-radius: 6px; background: #0e0e11;
+}
+.export-file span { font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; }
+.export-file code { font-size: .85rem; color: var(--amber); word-break: break-all; }
+.export-rows { display: grid; grid-template-columns: 110px 1fr; gap: 1rem 1rem; align-items: center; font-size: .92rem; margin-bottom: .8rem; }
+.row-label { font-family: var(--mono); font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.brief-name {
+  width: 100%; max-width: 320px; padding: .6rem .85rem; border-radius: 6px;
+  background: #0e0e11; border: 1px solid var(--line); color: var(--text); font: inherit;
+}
+.brief-name:focus { outline: none; border-color: var(--amber); }
+.opts { display: flex; flex-wrap: wrap; gap: .45rem; }
+.opt { position: relative; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt span {
+  display: inline-block; padding: .42rem .8rem; border-radius: 999px; font-size: .82rem;
+  border: 1px solid var(--line); color: var(--muted); transition: background .15s, color .15s, border-color .15s;
+}
+.opt:hover span { color: var(--text); border-color: #555; }
+.opt input:checked + span { background: var(--amber); border-color: var(--amber); color: #000; font-weight: 700; }
+.opt input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 2px; }
+.deadline-note { font-family: var(--mono); font-size: .75rem; color: var(--amber); min-height: 1.2em; margin-bottom: 1.4rem; }
 .render-bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
 .render-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--rec), var(--amber)); }
 .render-status { font-size: .75rem; color: var(--muted); margin: .6rem 0 1.4rem; min-height: 1.2em; }
@@ -644,8 +666,8 @@ footer p { font-size: .75rem; }
   .monitor-screen { padding: 1.4rem 1.2rem; }
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; padding: .8rem; }
   .work-title { font-size: .8rem; }
-  .export-rows { grid-template-columns: 1fr; gap: .2rem; }
-  .export-rows span { margin-bottom: .6rem; }
+  .export-rows { grid-template-columns: 1fr; gap: .45rem; }
+  .export-rows .opts, .brief-name { margin-bottom: .7rem; }
   .scrubber { padding: 0 16px; }
 }
 @media (max-width: 480px) {

@@ -376,16 +376,27 @@
       <h2 class="section-title reveal">Ready to render<br><em>your next video?</em></h2>
 
       <div class="export-dialog reveal">
-        <div class="panel-head"><span>Export Settings</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <div class="panel-head"><span>Export Settings · <b>Build your brief</b></span><span class="dots"><i></i><i></i><i></i></span></div>
         <div class="export-body">
-          <div class="export-rows">
-            <label>Format</label><span>Your story, H.264 · 4K</span>
-            <label>Preset</label><span>Hook in 1s · Retain till the end</span>
-            <label>Output</label><span class="mono">yashw2003@gmail.com</span>
-            <label>Deadline</label><span>Tight? Good.</span>
+          <div class="export-file">
+            <span class="mono dim">Output</span>
+            <code class="mono" id="briefFile">YourName_ShortForm_9x16_FINAL_v1.mp4</code>
           </div>
+          <div class="export-rows brief">
+            <label class="row-label" for="briefName">Your name</label>
+            <input class="brief-name" id="briefName" type="text" placeholder="e.g. Rahul" maxlength="40" autocomplete="given-name">
+            <span class="row-label" id="lbl-format">Format</span>
+            <div class="opts" role="radiogroup" aria-labelledby="lbl-format"><label class="opt"><input type="radio" name="format" value="Reel 9:16" data-tag="9x16" checked><span>Reel 9:16</span></label><label class="opt"><input type="radio" name="format" value="YouTube 16:9" data-tag="16x9"><span>YouTube 16:9</span></label><label class="opt"><input type="radio" name="format" value="Square 1:1" data-tag="1x1"><span>Square 1:1</span></label><label class="opt"><input type="radio" name="format" value="Ad spot" data-tag="Ad"><span>Ad spot</span></label></div>
+            <span class="row-label" id="lbl-preset">Preset</span>
+            <div class="opts" role="radiogroup" aria-labelledby="lbl-preset"><label class="opt"><input type="radio" name="preset" value="Short-form" data-tag="ShortForm" checked><span>Short-form</span></label><label class="opt"><input type="radio" name="preset" value="Brand film" data-tag="BrandFilm"><span>Brand film</span></label><label class="opt"><input type="radio" name="preset" value="Event coverage" data-tag="EventCoverage"><span>Event coverage</span></label><label class="opt"><input type="radio" name="preset" value="AI visuals" data-tag="AIVisuals"><span>AI visuals</span></label></div>
+            <span class="row-label" id="lbl-duration">Duration</span>
+            <div class="opts" role="radiogroup" aria-labelledby="lbl-duration"><label class="opt"><input type="radio" name="duration" value="Under 30s" data-tag="30s"><span>Under 30s</span></label><label class="opt"><input type="radio" name="duration" value="30–60s" data-tag="60s" checked><span>30–60s</span></label><label class="opt"><input type="radio" name="duration" value="1–3 min" data-tag="3min"><span>1–3 min</span></label><label class="opt"><input type="radio" name="duration" value="3 min+" data-tag="Long"><span>3 min+</span></label></div>
+            <span class="row-label" id="lbl-deadline">Deadline</span>
+            <div class="opts" role="radiogroup" aria-labelledby="lbl-deadline"><label class="opt"><input type="radio" name="deadline" value="Flexible" data-tag="Flexible"><span>Flexible</span></label><label class="opt"><input type="radio" name="deadline" value="This month" data-tag="ThisMonth"><span>This month</span></label><label class="opt"><input type="radio" name="deadline" value="This week" data-tag="ThisWeek" checked><span>This week</span></label><label class="opt"><input type="radio" name="deadline" value="Yesterday" data-tag="Yesterday"><span>Yesterday 😅</span></label></div>
+          </div>
+          <p class="deadline-note" id="deadlineNote" aria-live="polite"></p>
           <div class="render-bar"><i id="renderFill"></i></div>
-          <p class="render-status mono" id="renderStatus">Ready.</p>
+          <p class="render-status mono" id="renderStatus">Ready. Output → yashw2003@gmail.com</p>
           <div class="export-actions">
             <button class="btn btn-play" id="renderBtn"><span class="play-tri"></span> Render &amp; Email</button>
             <button class="btn btn-ghost" id="copyBtn">Copy email</button>

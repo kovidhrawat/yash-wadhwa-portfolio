@@ -447,11 +447,32 @@ $("#copyBtn").addEventListener("click", async () => {
   catch (e) { showToast(EMAIL); }
 });
 
+// ── Brief builder: pick export settings → live file name → pre-written email ──
+const DEADLINE_NOTES = {
+  Flexible: "✨ Extra polish pass unlocked.",
+  ThisMonth: "🎬 Comfortable. Room for a full grade.",
+  ThisWeek: "⏱ Tight? Good.",
+  Yesterday: "⚡ Rush render enabled.",
+};
+const pick = (name) => document.querySelector(`input[name="${name}"]:checked`);
+function briefName() {
+  return $("#briefName").value.trim();
+}
+function updateBrief() {
+  const raw = briefName().replace(/[^\p{L}\p{N} ]/gu, "");
+  const nameTag = raw ? raw.split(/\s+/).map((w) => w[0].toUpperCase() + w.slice(1)).join("") : "YourName";
+  $("#briefFile").textContent = `${nameTag}_${pick("preset").dataset.tag}_${pick("format").dataset.tag}_FINAL_v1.mp4`;
+  $("#deadlineNote").textContent = DEADLINE_NOTES[pick("deadline").dataset.tag];
+}
+document.querySelectorAll(".brief input").forEach((el) => el.addEventListener("input", updateBrief));
+updateBrief();
+
 $("#renderBtn").addEventListener("click", () => {
   const fill = $("#renderFill");
   const status = $("#renderStatus");
+  const rush = pick("deadline").dataset.tag === "Yesterday";
   const steps = ["Conforming timeline…", "Applying color grade…", "Mixing audio…", "Encoding H.264…", "Done. Opening your mail app ✓"];
-  const dur = reduceMotion ? 0 : 1800;
+  const dur = reduceMotion ? 0 : rush ? 900 : 1800;
   const t0 = performance.now();
   const tick = (t) => {
     const p = dur ? Math.min(1, (t - t0) / dur) : 1;
@@ -459,8 +480,25 @@ $("#renderBtn").addEventListener("click", () => {
     status.textContent = `${Math.round(p * 100)}% · ${steps[Math.min(steps.length - 1, Math.floor(p * (steps.length - 1)))]}`;
     if (p < 1) requestAnimationFrame(tick);
     else {
-      const subject = encodeURIComponent("Video editing project");
-      location.href = `mailto:${EMAIL}?subject=${subject}`;
+      const name = briefName();
+      const f = pick("format").value, pr = pick("preset").value, du = pick("duration").value, dl = pick("deadline").value;
+      const subject = `New project: ${pr}, ${f}, ${dl.toLowerCase()}`;
+      const body = [
+        "Hi Yash,",
+        "",
+        `${name ? `I'm ${name}. ` : ""}I'd like to book an edit:`,
+        "",
+        `• Format: ${f}`,
+        `• Type: ${pr}`,
+        `• Duration: ${du}`,
+        `• Deadline: ${dl}`,
+        "",
+        "About the project:",
+        "",
+        "",
+        `(${$("#briefFile").textContent})`,
+      ].join("\n");
+      location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
   };
   requestAnimationFrame(tick);
